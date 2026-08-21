@@ -1,0 +1,97 @@
+# ==========================================
+# SENSITIVE FILES - DO NOT COMMIT
+# ==========================================
+# Real DB connection (use bd.php.example as template)
+admin/bd.php
+
+# Local environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# ==========================================
+# DATABASE DUMPS & LOGS
+# ==========================================
+# Note: website.sql is intentionally tracked as the reference schema
+# Exclude any other database dumps
+backup-*.sql
+dump-*.sql
+*.sqlite
+*.db
+*.log
+logs/
+tmp/
+cache/
+
+# ==========================================
+# LARGE MEDIA FILES - GitHub 100 MB per-file limit
+# ==========================================
+# Videos are too large for standard git — exclude them entirely.
+# Host them on YouTube, Google Drive, or similar and link from README.
+assets/img/video/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# ==========================================
+# USER-UPLOADED CONTENT (optional — uncomment if you
+# prefer to keep the repo free of runtime-uploaded media)
+# ==========================================
+# assets/img/portfolio/*
+# assets/img/about/*
+# assets/img/team/*
+# !assets/img/portfolio/.gitkeep
+# !assets/img/about/.gitkeep
+# !assets/img/team/.gitkeep
+
+# ==========================================
+# TEMPORARY & OS FILES
+# ==========================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.AppleDouble
+.LSOverride
+
+# ==========================================
+# DEPENDENCY MANAGEMENT
+# ==========================================
+node_modules/
+vendor/
+composer.lock
+package-lock.json
+yarn.lock
+.npm/
+
+# ==========================================
+# IDE & EDITOR FILES
+# ==========================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.netbeans/
+.project
+.pydevproject
+.settings/
+*.code-workspace
+
+# ==========================================
+# BUILD & DISTRIBUTION
+# ==========================================
+dist/
+build/
+.cache/

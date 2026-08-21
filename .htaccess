@@ -1,0 +1,31 @@
+# ==========================================
+# Cempasúchil — configuración de Apache
+# ==========================================
+
+# Bloquear el acceso a archivos sensibles o que no deben servirse
+# por HTTP (configuración, volcados de base de datos, documentación).
+<FilesMatch "^(\.env.*|\.git.*|composer\.(json|lock)|package(-lock)?\.json|bd\.php|crear-admin\.php|.*\.sql|.*\.md)$">
+    Require all denied
+</FilesMatch>
+
+# Forzar HTTPS. Comenta este bloque si el entorno local no usa TLS.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} !^localhost [NC]
+    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Cabeceras de seguridad.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# Sin listados de directorios.
+Options -Indexes

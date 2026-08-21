@@ -1,0 +1,7 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Tell GitHub's language detector to ignore bundled vendor CSS.
+# Without this, Bootstrap + Agency theme (250 KB) makes the repo
+# appear as a "CSS" project instead of "PHP".
+css/styles.css linguist-vendored

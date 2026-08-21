@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Avatar genérico de integrante del equipo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#ff8000"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="120" fill="url(#g)"/>
+  <circle cx="120" cy="97" r="38" fill="#fff8ee"/>
+  <path d="M120 146c-38 0-68 24-74 56a120 120 0 0 0 148 0c-6-32-36-56-74-56z" fill="#fff8ee"/>
+</svg>

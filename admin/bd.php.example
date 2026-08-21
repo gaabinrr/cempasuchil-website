@@ -1,0 +1,34 @@
+<?php
+/**
+ * Database Connection Template
+ * -------------------------------------------------------------
+ * Copy this file to admin/bd.php and fill in your real values.
+ * The real admin/bd.php is excluded from git via .gitignore.
+ *
+ * Environment variables take precedence, so you can also
+ * define DB_HOST, DB_NAME, DB_USER, DB_PASS in a .env file
+ * or in your server configuration and leave defaults below.
+ */
+
+$servidor     = getenv('DB_HOST') ?: 'localhost';
+$baseDeDatos  = getenv('DB_NAME') ?: 'website';
+$usuario      = getenv('DB_USER') ?: 'root';
+$contrasenia  = getenv('DB_PASS') ?: '';
+
+try {
+    $conexion = new PDO(
+        "mysql:host=$servidor;dbname=$baseDeDatos;charset=utf8mb4",
+        $usuario,
+        $contrasenia,
+        [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ]
+    );
+} catch (Exception $error) {
+    // Do NOT leak error details to the browser in production.
+    error_log('DB connection error: ' . $error->getMessage());
+    http_response_code(500);
+    exit('Database connection error. Please contact the administrator.');
+}
